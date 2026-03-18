@@ -14,22 +14,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 
 @Composable
-fun PedidoScreen(modifier: Modifier = Modifier) {
+fun PedidoScreen(navController: NavController, numeroPedido: String) {
     Box(
         modifier = Modifier.fillMaxSize()
             .background(Color(89, 0, 255, 255))
             .padding(32.dp)
     ) {
-        Text(text = "PEDIDOS",
+        Text(text = "PEDIDOS - $numeroPedido",
             fontWeight = FontWeight.Bold,
             fontSize = 24.sp,
             color = Color.White
         )
 
         Button(
-            onClick ={ /* TODO */},
+            onClick ={navController.navigate("menu")},
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.White
             ),

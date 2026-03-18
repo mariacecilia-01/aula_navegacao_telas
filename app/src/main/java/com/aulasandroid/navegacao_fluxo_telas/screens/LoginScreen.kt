@@ -16,9 +16,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 
 @Composable
-fun LoginScreen() {
+fun LoginScreen(navController: NavController) {
     Box(
         modifier = Modifier.fillMaxSize()
             .background(Color(255, 0, 59, 255))
@@ -31,7 +32,7 @@ fun LoginScreen() {
         )
 
         Button(
-            onClick ={ /* TODO */},
+            onClick ={navController.navigate("menu")},
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.White
             ),

@@ -14,22 +14,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 
 @Composable
-fun PerfilScreen(modifier: Modifier = Modifier) {
+fun PerfilScreen(navController: NavController, nome: String, idade: Int) {
     Box(
         modifier = Modifier.fillMaxSize()
             .background(Color(138, 199, 40, 255))
             .padding(32.dp)
     ) {
-        Text(text = "PERFIL",
+        Text(text = "PERFIL - $nome - $idade" ,
             fontWeight = FontWeight.Bold,
             fontSize = 24.sp,
             color = Color.White
         )
 
         Button(
-            onClick ={ /* TODO */},
+            onClick ={navController.navigate("menu")},
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.White
             ),
